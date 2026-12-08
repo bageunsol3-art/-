@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>철도종사자 안전교육 | 철도 열차 사고 예방 가이드 (LMS E-Learning)</title>
+  <style>
+    :root {
+      --primary: #0f294a;
+      --primary-hover: #1e3a8a;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --warning: #f59e0b;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --no-bg: #fef2f2;
+      --no-border: #ef4444;
+      --no-text: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* 상단 LMS 헤더 */
+    .lms-header {
+      background: linear-gradient(135deg, #0b1f3a 0%, #163b6c 100%);
+      color: #ffffff;
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(15, 41, 74, 0.18);
+    }
+
+    .course-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .course-badge {
+      background-color: var(--warning);
+      color: #111827;
+      font-weight: 800;
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+
+    .course-meta h1 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .course-meta p {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .status-panel {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .progress-info {
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-track {
+      width: 130px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #38bdf8;
+      transition: width 0.35s ease;
+    }
+
+    .cert-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: not-allowed;
+      transition: all 0.2s;
+    }
+
+    .cert-btn.active {
+      background: #10b981;
+      color: #ffffff;
+      border-color: #10b981;
+      cursor: pointer;
+    }
+
+    /* 메인 2단 그리드 레이아웃 */
+    .main-layout {
+      max-width: 1280px;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .step-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .panel-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .time-indicator {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #f8fafc;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    /* 비디오 플레이어 */
+    .video-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #090d16;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #000;
+    }
+
+    /* 타임라인 연동 챕터 목차 */
+    .chapter-section {
+      margin-top: 20px;
+    }
+
+    .chapter-header {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chapter-header span {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .chapter-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .chapter-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .chapter-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .chapter-btn:hover {
+      border-color: var(--accent);
+      background: #f0f7ff;
+    }
+
+    .chapter-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .chapter-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .chapter-btn.active .chapter-name {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .chapter-time {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: #ffffff;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    /* 핵심 요약 탭 카드 */
+    .summary-tabs {
+      display: flex;
+      gap: 6px;
+      margin-top: 22px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .tab-content {
+      display: none;
+      margin-top: 12px;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .tab-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .tab-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .summary-box {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .summary-box h4 {
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: var(--primary);
+    }
+
+    .summary-box ul {
+      padding-left: 16px;
+      color: var(--text-sub);
+      font-size: 12.5px;
+    }
+
+    .summary-box li {
+      margin-bottom: 4px;
+    }
+
+    /* 우측 퀴즈 영역 */
+    .quiz-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #fcfdff;
+    }
+
+    .quiz-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      background: #e2e8f0;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+
+    .quiz-question {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      font-size: 13.5px;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--accent);
+      background: #f8fafc;
+    }
+
+    .opt-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    .opt-btn.correct {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-weight: 700;
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--no-border);
+      background: var(--no-bg);
+      color: var(--no-text);
+    }
+
+    .quiz-feedback {
+      display: none;
+      margin-top: 9px;
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    .quiz-feedback.ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border: 1px solid #a7f3d0;
+    }
+
+    .quiz-feedback.no {
+      background: var(--no-bg);
+      color: var(--no-text);
+      border: 1px solid #fecaca;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      padding: 13px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-reset {
+      padding: 13px 16px;
+      background: #ffffff;
+      color: var(--text-sub);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-reset:hover {
+      background: #f1f5f9;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* 수료증 모달 */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 200;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .cert-modal {
+      background: #ffffff;
+      max-width: 520px;
+      width: 100%;
+      border-radius: 14px;
+      padding: 32px 28px;
+      text-align: center;
+      border: 4px double var(--primary);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .cert-modal h3 {
+      font-size: 24px;
+      color: var(--primary);
+      letter-spacing: 4px;
+      margin-bottom: 14px;
+    }
+
+    .cert-modal p {
+      font-size: 14px;
+      color: var(--text-sub);
+      margin-bottom: 18px;
+    }
+
+    .cert-detail {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      text-align: left;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .cert-detail div {
+      margin-bottom: 6px;
+    }
+
+    footer {
+      max-width: 1280px;
+      margin: 24px auto 40px;
+      padding: 0 20px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 LMS 네비게이션 헤더 -->
+  <header class="lms-header">
+    <div class="course-meta">
+      <span class="course-badge">RAILWAY SAFETY E-LEARNING</span>
+      <div>
+        <h1>철도종사자 안전교육 : 철도 열차 사고 예방 가이드</h1>
+        <p>차시 01 · 열차 운행 사고 유형(충돌·탈선·화재) 원인 분석 및 현장 예방 수칙 (01:54)</p>
+      </div>
+    </div>
+
+    <div class="status-panel">
+      <div class="progress-info">
+        <span>학습 진도율 <strong id="progress-percent">0%</strong></span>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+      <button type="button" class="cert-btn" id="cert-btn" onclick="openCert()">수료증 확인</button>
+    </div>
+  </header>
+
+  <!-- 메인 콘텐츠 그리드 -->
+  <main class="main-layout">
+
+    <!-- 좌측: 동영상 플레이어 + 구간 챕터 + 핵심 요약 노트 -->
+    <section class="panel">
+      <span class="step-chip">STEP 01 · MICRO-LEARNING VIDEO</span>
+      <div class="panel-title">
+        <span>교육 동영상 시청</span>
+        <span class="time-indicator" id="time-display">00:00 / 01:54</span>
+      </div>
+
+      <div class="video-box">
+        <video id="course-video" controls preload="metadata">
+          <source src="video_1.mp4" type="video/mp4" />
+          브라우저가 비디오 재생을 지원하지 않습니다. (같은 폴더에 video_1.mp4 파일을 배치해 주세요.)
+        </video>
+      </div>
+
+      <!-- 타임라인 연동 챕터 이동 버튼 -->
+      <div class="chapter-section">
+        <div class="chapter-header">
+          <span>영상 구간 바로가기 (Chapter Navigation)</span>
+          <span>클릭 시 해당 장면으로 즉시 이동합니다</span>
+        </div>
+        <div class="chapter-list" id="chapter-list">
+          <button type="button" class="chapter-btn active" data-start="0" data-end="14" onclick="seekTo(0)">
+            <span class="chapter-name">Intro. 오프닝 및 교육 안내</span>
+            <span class="chapter-time">00:00</span>
+          </button>
+          <button type="button" class="chapter-btn" data-start="14" data-end="24" onclick="seekTo(14)">
+            <span class="chapter-name">01. 철도 열차 사고 정의 및 유형</span>
+            <span class="chapter-time">00:14</span>
+          </button>
+          <button type="button" class="chapter-btn" data-start="24" data-end="73" onclick="seekTo(24)">
+            <span class="chapter-name">02. 유형별 사고 원인 (충돌·탈선·화재)</span>
+            <span class="chapter-time">00:24</span>
+          </button>
+          <button type="button" class="chapter-btn" data-start="73" data-end="115" onclick="seekTo(73)">
+            <span class="chapter-name">03. 현장 예방 수칙 및 마무리</span>
+            <span class="chapter-time">01:13</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 유형별 핵심 요약 탭 -->
+      <div class="summary-tabs">
+        <button type="button" class="tab-btn active" onclick="switchTab(0, this)">① 충돌 사고 요약</button>
+        <button type="button" class="tab-btn" onclick="switchTab(1, this)">② 탈선 사고 요약</button>
+        <button type="button" class="tab-btn" onclick="switchTab(2, this)">③ 화재 사고 요약</button>
+      </div>
+
+      <div class="tab-content active" id="tab-0">
+        <div class="tab-grid">
+          <div class="summary-box">
+            <h4>주요 발생 원인</h4>
+            <ul>
+              <li>휴대폰 사용 등으로 인한 전방 주시 태만</li>
+              <li>신호 체계 등 시스템 점검 소홀</li>
+              <li>출발 신호기 또는 여객전무 신호 오인</li>
+            </ul>
+          </div>
+          <div class="summary-box">
+            <h4>핵심 예방 수칙</h4>
+            <ul>
+              <li>기본 안전 수칙 철저 이행</li>
+              <li>지적확인 환호응답 및 정확한 정보 교환</li>
+              <li>신호 체계 점검 및 유지보수 철저</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-1">
+        <div class="tab-grid">
+          <div class="summary-box">
+            <h4>주요 발생 원인</h4>
+            <ul>
+              <li>승인 없는 임의 퇴행 및 임의 직결 조작</li>
+              <li>작업 변경 미통보·채널 설정 오류 등 의사소통 미흡</li>
+              <li>체결 현상 제거 지연·고정 너트 분실 등 점검 미흡</li>
+            </ul>
+          </div>
+          <div class="summary-box">
+            <h4>핵심 예방 수칙</h4>
+            <ul>
+              <li>종사자 간 정확한 정보 교환</li>
+              <li>선로전환기 임의 변경 금지 등 운전취급규정 준수</li>
+              <li>철저한 사전 점검 및 문제 발생 시 즉각 조치</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-2">
+        <div class="tab-grid">
+          <div class="summary-box">
+            <h4>주요 발생 원인</h4>
+            <ul>
+              <li>회로차단기 함체 내부 동가루 축적으로 절연 파괴·지락</li>
+              <li>회로차단기 및 노후 케이블 점검·관리 미흡</li>
+              <li>높은 습도 등으로 인한 전기 아크 발생</li>
+            </ul>
+          </div>
+          <div class="summary-box">
+            <h4>핵심 예방 수칙</h4>
+            <ul>
+              <li>부품 교체 주기 확인 및 회로차단기 함체 내부 점검</li>
+              <li>고압 장치 내구 연한 철저 관리</li>
+              <li>고압 케이블 및 노후 케이블 관리 강화</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 우측: 영상 기반 학습 평가 퀴즈 3문항 -->
+    <aside class="panel">
+      <span class="step-chip">STEP 02 · ASSESSMENT QUIZ</span>
+      <div class="panel-title">
+        <span>학습 이해도 평가 (3문항)</span>
+      </div>
+
+      <!-- 문항 1: 충돌 예방 -->
+      <div class="quiz-card" data-answer="1">
+        <span class="quiz-tag">Q1 · 충돌 사고 예방</span>
+        <div class="quiz-question">1. 열차 충돌 사고를 예방하기 위한 올바른 행동 수칙은 무엇인가요?</div>
+        <div class="quiz-options">
+          <button type="button" class="opt-btn" data-idx="0">① 출발 신호가 불명확할 때는 관행에 따라 먼저 열차를 출발시킨다.</button>
+          <button type="button" class="opt-btn" data-idx="1">② 지적확인 환호응답을 이행하고 관계자 간 정확한 정보를 교환한다.</button>
+          <button type="button" class="opt-btn" data-idx="2">③ 신호 체계 점검은 이상이 발생한 후에만 사후적으로 진행한다.</button>
+        </div>
+        <div class="quiz-feedback" id="qfb-0"></div>
+      </div>
+
+      <!-- 문항 2: 탈선 예방 -->
+      <div class="quiz-card" data-answer="2">
+        <span class="quiz-tag">Q2 · 탈선 사고 예방</span>
+        <div class="quiz-question">2. 열차 탈선 사고를 막기 위해 현장에서 반드시 금지해야 할 사항은?</div>
+        <div class="quiz-options">
+          <button type="button" class="opt-btn" data-idx="0">① 작업 변경 사항을 관제 및 관련 종사자에게 사전 통보하는 행위</button>
+          <button type="button" class="opt-btn" data-idx="1">② 고정 너트 분실이나 체결 이상 발견 시 즉각 조치하는 행위</button>
+          <button type="button" class="opt-btn" data-idx="2">③ 승인 없는 임의 퇴행 운전 및 선로전환기 임의 변경·직결 조작</button>
+        </div>
+        <div class="quiz-feedback" id="qfb-1"></div>
+      </div>
+
+      <!-- 문항 3: 화재 예방 -->
+      <div class="quiz-card" data-answer="0">
+        <span class="quiz-tag">Q3 · 화재 사고 예방</span>
+        <div class="quiz-question">3. 전동열차 화재의 주요 원인이 되는 회로차단기 함체 내부의 위험 요소는?</div>
+        <div class="quiz-options">
+          <button type="button" class="opt-btn" data-idx="0">① 함체 내부에 쌓인 동가루로 인해 절연이 파괴되어 지락이 발생하는 현상</button>
+          <button type="button" class="opt-btn" data-idx="1">② 고압 장치의 내구 연한을 주기적으로 확인하고 노후 케이블을 교체하는 관리</button>
+          <button type="button" class="opt-btn" data-idx="2">③ 습도가 낮아져 공기 중 전기 절연 성능이 과도하게 높아지는 현상</button>
+        </div>
+        <div class="quiz-feedback" id="qfb-2"></div>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn-primary" onclick="submitQuiz()">제출 및 채점하기</button>
+        <button type="button" class="btn-reset" onclick="resetQuiz()">초기화</button>
+      </div>
+
+      <div class="result-box" id="quiz-result"></div>
+    </aside>
+  </main>
+
+  <!-- 수료증 팝업 모달 -->
+  <div class="modal-backdrop" id="cert-modal" onclick="closeCert(event)">
+    <div class="cert-modal">
+      <h3>수 료 증</h3>
+      <p>위 사람은 「철도종사자 안전교육 : 철도 열차 사고 예방 가이드」 온라인 교육 과정을 성실히 이수하고 평가에 통과하였음을 증명합니다.</p>
+      <div class="cert-detail">
+        <div><strong>교육 과정명:</strong> 철도종사자 안전교육 - 철도 열차 사고 예방 가이드</div>
+        <div><strong>학습 달성률:</strong> 영상 시청 완료 및 평가 3/3문항 통과 (100%)</div>
+        <div><strong>이수 일자:</strong> <span id="cert-date"></span></div>
+      </div>
+      <button type="button" class="btn-primary" style="width: 100%;" onclick="document.getElementById('cert-modal').classList.remove('open')">닫기</button>
+    </div>
+  </div>
+
+  <footer>
+    포트폴리오 샘플 웹페이지 · 기획·스토리보드·영상제작·UI/UX·웹코딩: <strong>박은솔</strong>
+  </footer>
+
+  <script>
+    const video = document.getElementById('course-video');
+    const timeDisplay = document.getElementById('time-display');
+    const chapterBtns = document.querySelectorAll('.chapter-btn');
+
+    let videoWatchedRatio = 0; // 최대 50% 비중
+    let quizPassed = false;    // 통과 시 50% 비중
+
+    // 시간 포맷 (MM:SS)
+    function formatTime(sec) {
+      if (isNaN(sec)) return '00:00';
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(Math.floor(sec % 60)).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    // 챕터 이동 함수
+    function seekTo(seconds) {
+      video.currentTime = seconds;
+      video.play();
+    }
+
+    // 비디오 재생 시간 및 챕터 하이라이트 동기화
+    video.addEventListener('timeupdate', () => {
+      const cur = video.currentTime;
+      const dur = video.duration || 114;
+      timeDisplay.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+
+      // 시청 진도율 업데이트 (최대 50점)
+      const currentRatio = Math.min(50, Math.round((cur / dur) * 50));
+      if (currentRatio > videoWatchedRatio) {
+        videoWatchedRatio = currentRatio;
+        updateProgress();
+      }
+
+      // 현재 재생 위치에 맞는 챕터 버튼 활성화
+      chapterBtns.forEach((btn) => {
+        const start = Number(btn.dataset.start);
+        const end = Number(btn.dataset.end);
+        if (cur >= start && cur < end) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+    });
+
+    video.addEventListener('ended', () => {
+      videoWatchedRatio = 50;
+      updateProgress();
+    });
+
+    // 요약 탭 전환
+    function switchTab(index, el) {
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach((c) => c.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById(`tab-${index}`).classList.add('active');
+    }
+
+    // 퀴즈 보기 선택
+    document.querySelectorAll('.quiz-card').forEach((card) => {
+      const buttons = card.querySelectorAll('.opt-btn');
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          buttons.forEach((b) => b.classList.remove('selected', 'correct', 'wrong'));
+          btn.classList.add('selected');
+        });
+      });
+    });
+
+    // 퀴즈 채점
+    function submitQuiz() {
+      const cards = document.querySelectorAll('.quiz-card');
+      const explanations = [
+        '해설: 충돌 예방을 위해서는 기본 안전 수칙 이행과 함께 지적확인 환호응답, 관계자 간 정확한 정보 교환, 신호 체계 점검이 필수입니다.',
+        '해설: 승인 없는 임의 퇴행이나 선로전환기 임의 변경·직결 조작은 대형 탈선 사고의 직접 원인이 되므로 엄격히 금지됩니다.',
+        '해설: 회로차단기 함체 내부에 동가루가 쌓이면 충전부와 함체 간 절연이 파괴되어 지락 및 화재로 이어질 수 있습니다.'
+      ];
+
+      let correctCount = 0;
+      let hasUnanswered = false;
+
+      cards.forEach((card, i) => {
+        const answerIdx = card.dataset.answer;
+        const selected = card.querySelector('.opt-btn.selected');
+        const fb = document.getElementById(`qfb-${i}`);
+        const options = card.querySelectorAll('.opt-btn');
+
+        options.forEach((o) => o.classList.remove('correct', 'wrong'));
+
+        if (!selected) {
+          hasUnanswered = true;
+          fb.className = 'quiz-feedback show no';
+          fb.textContent = '보기를 선택해 주세요.';
+          return;
+        }
+
+        if (selected.dataset.idx === answerIdx) {
+          correctCount++;
+          selected.classList.add('correct');
+          fb.className = 'quiz-feedback show ok';
+          fb.textContent = '✔ 정답입니다. ' + explanations[i];
+        } else {
+          selected.classList.add('wrong');
+          options[answerIdx].classList.add('correct');
+          fb.className = 'quiz-feedback show no';
+          fb.textContent = '✘ 오답입니다. ' + explanations[i];
+        }
+      });
+
+      if (hasUnanswered) return;
+
+      const resultBox = document.getElementById('quiz-result');
+      resultBox.style.display = 'block';
+
+      if (correctCount === cards.length) {
+        quizPassed = true;
+        // 퀴즈 통과 시 영상 시청 여부와 무관하게 최소 50% + 영상 진도 반영 (영상을 다 봤다면 100%)
+        if (videoWatchedRatio < 50) videoWatchedRatio = 50;
+        updateProgress();
+        resultBox.style.background = '#ecfdf5';
+        resultBox.style.color = '#065f46';
+        resultBox.style.border = '1px solid #10b981';
+        resultBox.textContent = `축하합니다! ${correctCount}/${cards.length}문항 모두 정답으로 교육을 수료하셨습니다.`;
+      } else {
+        quizPassed = false;
+        updateProgress();
+        resultBox.style.background = '#fef2f2';
+        resultBox.style.color = '#991b1b';
+        resultBox.style.border = '1px solid #ef4444';
+        resultBox.textContent = `총 ${correctCount}/${cards.length}문항 정답입니다. 오답 해설을 확인 후 다시 풀어주세요.`;
+      }
+    }
+
+    function resetQuiz() {
+      document.querySelectorAll('.opt-btn').forEach((b) => b.classList.remove('selected', 'correct', 'wrong'));
+      document.querySelectorAll('.quiz-feedback').forEach((f) => {
+        f.className = 'quiz-feedback';
+        f.textContent = '';
+      });
+      const resultBox = document.getElementById('quiz-result');
+      resultBox.style.display = 'none';
+      quizPassed = false;
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const total = Math.min(100, videoWatchedRatio + (quizPassed ? 50 : 0));
+      document.getElementById('progress-percent').textContent = `${total}%`;
+      document.getElementById('progress-fill').style.width = `${total}%`;
+
+      const certBtn = document.getElementById('cert-btn');
+      if (total === 100) {
+        certBtn.classList.add('active');
+      } else {
+        certBtn.classList.remove('active');
+      }
+    }
+
+    function openCert() {
+      if (!document.getElementById('cert-btn').classList.contains('active')) {
+        alert('영상 시청과 학습 평가 3문항 통과 후 수료증을 확인하실 수 있습니다.');
+        return;
+      }
+      const today = new Date();
+      document.getElementById('cert-date').textContent = `${today.getFullYear()}년 ${today.getMonth() + 1}월 ${today.getDate()}일`;
+      document.getElementById('cert-modal').classList.add('open');
+    }
+
+    function closeCert(e) {
+      if (e.target.id === 'cert-modal') {
+        document.getElementById('cert-modal').classList.remove('open');
+      }
+    }
+  </script>
+</body>
+</html>
